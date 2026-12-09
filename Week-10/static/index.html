@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 10 · Transformer Model Comparison</title>
+  <style>
+    :root { color-scheme: light; --ink:#172033; --muted:#667085; --line:#e5e9f0; --panel:#fff; --bg:#f4f6fb; --accent:#3859c7; --soft:#eef2ff; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; }
+    header { padding:30px 20px 25px; color:#fff; background:linear-gradient(120deg,#172554,#3859c7); }
+    .wrap { max-width:1100px; margin:0 auto; }
+    h1 { margin:0 0 6px; font-size:clamp(24px,4vw,34px); }
+    header p { margin:0; color:#dbe5ff; }
+    main { max-width:1100px; margin:24px auto; padding:0 16px 40px; }
+    .panel { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:20px; margin-bottom:18px; box-shadow:0 8px 25px rgba(24,39,75,.05); }
+    h2 { margin:0 0 14px; font-size:19px; }
+    label { display:block; font-weight:650; margin:14px 0 6px; }
+    textarea { display:block; width:100%; min-height:76px; padding:11px 12px; border:1px solid #cbd2df; border-radius:9px; color:var(--ink); background:#fff; font:inherit; resize:vertical; }
+    textarea:focus { outline:3px solid #dbe4ff; border-color:var(--accent); }
+    .hint { margin:5px 0 0; color:var(--muted); font-size:13px; }
+    .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:17px; }
+    button { border:0; border-radius:9px; background:var(--accent); color:#fff; padding:10px 16px; font:600 14px inherit; cursor:pointer; }
+    button.secondary { background:#e9edfb; color:#263b85; }
+    button:disabled { opacity:.6; cursor:wait; }
+    .status { color:var(--muted); min-height:22px; margin:12px 0 0; }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; }
+    .model { border:1px solid var(--line); background:#fbfcff; border-radius:12px; padding:14px; min-width:0; }
+    .model h3 { margin:0 0 8px; font-size:16px; }
+    .time { color:var(--muted); font-size:12px; margin-bottom:10px; }
+    .answer { white-space:pre-wrap; overflow-wrap:anywhere; background:var(--soft); padding:10px; border-radius:8px; min-height:56px; }
+    .token { display:flex; justify-content:space-between; gap:12px; padding:7px 0; border-bottom:1px solid var(--line); }
+    .token:last-child { border-bottom:0; }
+    .token b { overflow-wrap:anywhere; }
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; min-width:650px; }
+    th,td { text-align:left; padding:10px 9px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { background:#f7f8fc; font-size:13px; }
+    .yes { color:#087443; font-weight:700; }
+    .no { color:#b42318; font-weight:700; }
+    .scores { display:flex; gap:10px; flex-wrap:wrap; margin:12px 0; }
+    .score { background:#f0f3ff; padding:9px 12px; border-radius:9px; }
+    code { background:#f1f3f8; padding:2px 5px; border-radius:4px; }
+    @media (max-width:800px) { .grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header><div class="wrap">
+    <h1>Week 10 · Transformer Model Comparison</h1>
+    <p>Compare BERT, DistilGPT-2 and Flan-T5 on Data Structures and Algorithms questions.</p>
+  </div></header>
+  <main>
+    <section class="panel">
+      <h2>Compare the three models</h2>
+      <label for="bertText">BERT sentence (must contain <code>[MASK]</code>)</label>
+      <textarea id="bertText">The data structure that uses LIFO order is a [MASK].</textarea>
+      <p class="hint">BERT predicts the missing word and returns its top three candidates.</p>
+      <label for="taskText">Question or sentence starter for GPT-2 and Flan-T5</label>
+      <textarea id="taskText">Which data structure uses LIFO order?</textarea>
+      <label for="context">Optional shared context</label>
+      <textarea id="context" placeholder="Add any facts that all three models should use (optional)." style="min-height:58px"></textarea>
+      <div class="actions">
+        <button id="compareBtn" onclick="compareModels()">Compare models</button>
+        <button class="secondary" onclick="loadExample()">Load example</button>
+      </div>
+      <p class="status" id="compareStatus" role="status"></p>
+    </section>
+
+    <section class="panel" id="resultsPanel" hidden>
+      <h2>Model responses</h2>
+      <div class="grid">
+        <article class="model"><h3>BERT · Fill-mask</h3><div class="time" id="bertTime"></div><div id="bertResult"></div></article>
+        <article class="model"><h3>DistilGPT-2 · Text generation</h3><div class="time" id="gptTime"></div><div class="answer" id="gptResult"></div></article>
+        <article class="model"><h3>Flan-T5 · Text-to-text</h3><div class="time" id="flanTime"></div><div class="answer" id="flanResult"></div></article>
+      </div>
+      <details style="margin-top:15px"><summary>Show exact inputs sent to each model</summary><pre id="inputsResult" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></details>
+    </section>
+
+    <section class="panel">
+      <h2>Mini DSA evaluation (Golden Set)</h2>
+      <p class="hint">Runs five built-in questions and checks whether each model's first answer starts with the expected word.</p>
+      <div class="actions"><button id="goldenBtn" class="secondary" onclick="runGolden()">Run golden test</button></div>
+      <p class="status" id="goldenStatus" role="status"></p>
+      <div id="goldenResults"></div>
+    </section>
+    <p class="hint">Local development app · API documentation: <a href="/docs">/docs</a> · Health: <a href="/health">/health</a></p>
+  </main>
+  <script>
+    const byId = (id) => document.getElementById(id);
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+    function loadExample() {
+      byId('bertText').value = 'The data structure that uses LIFO order is a [MASK].';
+      byId('taskText').value = 'Which data structure uses LIFO order?';
+      byId('context').value = '';
+    }
+    async function compareModels() {
+      const button = byId('compareBtn');
+      const status = byId('compareStatus');
+      button.disabled = true; status.textContent = 'Running all three models... first response can take a little while.';
+      byId('resultsPanel').hidden = true;
+      try {
+        const response = await fetch('/compare', {
+          method: 'POST', headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({bert_text:byId('bertText').value, text:byId('taskText').value, context:byId('context').value || null})
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || response.statusText);
+        byId('bertTime').textContent = `${data.bert_ms} ms`;
+        byId('gptTime').textContent = `${data.gpt2_ms} ms`;
+        byId('flanTime').textContent = `${data.flan_ms} ms`;
+        byId('bertResult').innerHTML = data.bert.map(item => `<div class="token"><b>${escapeHtml(item.token)}</b><span>${Number(item.p).toFixed(3)}</span></div>`).join('');
+        byId('gptResult').textContent = data.gpt2 || '(No continuation returned)';
+        byId('flanResult').textContent = data.flan || '(No answer returned)';
+        byId('inputsResult').textContent = JSON.stringify(data.inputs, null, 2);
+        byId('resultsPanel').hidden = false;
+        status.textContent = 'Comparison complete.';
+      } catch (error) { status.textContent = `Error: ${error.message}`; }
+      finally { button.disabled = false; }
+    }
+    async function runGolden() {
+      const button = byId('goldenBtn'); const status = byId('goldenStatus');
+      button.disabled = true; status.textContent = 'Running five questions through all three models...';
+      byId('goldenResults').innerHTML = '';
+      try {
+        const response = await fetch('/golden'); const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || response.statusText);
+        byId('goldenResults').innerHTML = `
+          <div class="scores">
+            <div class="score"><b>BERT:</b> ${data.score.bert}/${data.total}</div>
+            <div class="score"><b>DistilGPT-2:</b> ${data.score.gpt2}/${data.total}</div>
+            <div class="score"><b>Flan-T5:</b> ${data.score.flan}/${data.total}</div>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>Question</th><th>Expected</th><th>BERT</th><th>GPT-2</th><th>Flan-T5</th></tr></thead>
+          <tbody>${data.rows.map(row => `<tr><td>${escapeHtml(row.question)}</td><td>${escapeHtml(row.expected)}</td>
+          <td class="${row.hits.bert?'yes':'no'}">${escapeHtml(row.bert)} ${row.hits.bert?'✓':'✗'}</td>
+          <td class="${row.hits.gpt2?'yes':'no'}">${escapeHtml(row.gpt2)} ${row.hits.gpt2?'✓':'✗'}</td>
+          <td class="${row.hits.flan?'yes':'no'}">${escapeHtml(row.flan)} ${row.hits.flan?'✓':'✗'}</td></tr>`).join('')}</tbody></table></div>`;
+        status.textContent = 'Golden-set evaluation complete.';
+      } catch (error) { status.textContent = `Error: ${error.message}`; }
+      finally { button.disabled = false; }
+    }
+  </script>
+</body>
+</html>
