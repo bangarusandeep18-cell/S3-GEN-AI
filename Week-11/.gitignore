@@ -1,0 +1,13 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Local editor files
+.vscode/
+.idea/
+
+# Local model/cache files
+.cache/
+*.log
