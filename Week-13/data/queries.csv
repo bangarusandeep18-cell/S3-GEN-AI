@@ -1,0 +1,21 @@
+query_id,type,query,relevant
+Q01,keyword,retrieval augmented generation external knowledge,D01
+Q02,keyword,byte pair encoding tokenization,D02
+Q03,keyword,BM25 term frequency saturation,D05
+Q04,keyword,temperature randomness sampling,D06
+Q05,keyword,top-k and top-p sampling,D07
+Q06,keyword,chunking document overlap,D08
+Q07,keyword,cosine similarity normalized vectors,D12
+Q08,keyword,mean reciprocal rank and normalized discounted cumulative gain,D14
+Q09,paraphrase,How can an AI consult outside reference material before answering?,D01
+Q10,paraphrase,Why do sentences with the same meaning have close numeric representations?,D03
+Q11,paraphrase,Which technique breaks a lengthy article into short searchable sections?,D08
+Q12,paraphrase,What is it called when an AI confidently invents facts?,D09
+Q13,paraphrase,How do we adapt an existing neural language system for a new specialized job?,D10
+Q14,paraphrase,How do written directions and demonstrations steer AI responses?,D11
+Q15,paraphrase,Where can we keep numerical representations and rapidly find nearby ones?,D16
+Q16,paraphrase,Which measures tell us if the first match is correct and how many correct matches were found?,D13
+Q17,multi-topic,What ranking approaches use term frequency and inverse document frequency?,D04;D05
+Q18,multi-topic,How can an index store embeddings and compare their angles?,D12;D16
+Q19,multi-topic,Which sampling approaches control randomness and restrict candidate tokens?,D06;D07
+Q20,multi-topic,How do retrieval evaluation metrics measure relevant results and ranking positions?,D13;D14

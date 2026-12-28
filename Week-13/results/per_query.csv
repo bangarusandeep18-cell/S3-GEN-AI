@@ -1,0 +1,61 @@
+method,query_id,type,query,top3,relevant,ms,P@1,Recall@3,MRR,nDCG@5
+TF-IDF,Q01,keyword,retrieval augmented generation external knowledge,D01 D08,D01,3.93810000969097,1,1.0,1.0,1.0
+TF-IDF,Q02,keyword,byte pair encoding tokenization,D02,D02,1.2888999917777255,1,1.0,1.0,1.0
+TF-IDF,Q03,keyword,BM25 term frequency saturation,D05,D05,1.430500007700175,1,1.0,1.0,1.0
+TF-IDF,Q04,keyword,temperature randomness sampling,D06 D07,D06,2.059999998891726,1,1.0,1.0,1.0
+TF-IDF,Q05,keyword,top-k and top-p sampling,D07 D13 D06,D07,1.3504999951692298,1,1.0,1.0,1.0
+TF-IDF,Q06,keyword,chunking document overlap,D08 D04 D05,D08,1.1645999911706895,1,1.0,1.0,1.0
+TF-IDF,Q07,keyword,cosine similarity normalized vectors,D12 D03 D14,D12,1.123800000641495,1,1.0,1.0,1.0
+TF-IDF,Q08,keyword,mean reciprocal rank and normalized discounted cumulative gain,D14 D12 D07,D14,1.1647999926935881,1,1.0,1.0,1.0
+TF-IDF,Q09,paraphrase,How can an AI consult outside reference material before answering?,none,D01,1.074300002073869,0,0.0,0.0,0.0
+TF-IDF,Q10,paraphrase,Why do sentences with the same meaning have close numeric representations?,D03,D03,1.1186000047018752,1,1.0,1.0,1.0
+TF-IDF,Q11,paraphrase,Which technique breaks a lengthy article into short searchable sections?,none,D08,1.0274000087520108,0,0.0,0.0,0.0
+TF-IDF,Q12,paraphrase,What is it called when an AI confidently invents facts?,D02,D09,1.1546000023372471,0,0.0,0.0,0.0
+TF-IDF,Q13,paraphrase,How do we adapt an existing neural language system for a new specialized job?,D11 D10 D01,D10,1.0531000007176772,0,1.0,0.5,0.6309297535714575
+TF-IDF,Q14,paraphrase,How do written directions and demonstrations steer AI responses?,none,D11,0.9688999998616055,0,0.0,0.0,0.0
+TF-IDF,Q15,paraphrase,Where can we keep numerical representations and rapidly find nearby ones?,D03,D16,0.9848000045167282,0,0.0,0.0,0.0
+TF-IDF,Q16,paraphrase,Which measures tell us if the first match is correct and how many correct matches were found?,D13 D12,D13,1.078899993444793,1,1.0,1.0,1.0
+TF-IDF,Q17,multi-topic,What ranking approaches use term frequency and inverse document frequency?,D05 D04 D13,D04;D05,1.0560999944573268,1,1.0,1.0,1.0
+TF-IDF,Q18,multi-topic,How can an index store embeddings and compare their angles?,D12 D16 D03,D12;D16,1.0042000067187473,1,1.0,1.0,1.0
+TF-IDF,Q19,multi-topic,Which sampling approaches control randomness and restrict candidate tokens?,D06 D07 D15,D06;D07,0.9888999920804054,1,1.0,1.0,1.0
+TF-IDF,Q20,multi-topic,How do retrieval evaluation metrics measure relevant results and ranking positions?,D13 D14 D01,D13;D14,1.0223999997833744,1,1.0,1.0,1.0
+BM25,Q01,keyword,retrieval augmented generation external knowledge,D01 D08,D01,0.26280000747647136,1,1.0,1.0,1.0
+BM25,Q02,keyword,byte pair encoding tokenization,D02,D02,0.11989999620709568,1,1.0,1.0,1.0
+BM25,Q03,keyword,BM25 term frequency saturation,D05,D05,0.11399999493733048,1,1.0,1.0,1.0
+BM25,Q04,keyword,temperature randomness sampling,D06 D07,D06,0.0864000030560419,1,1.0,1.0,1.0
+BM25,Q05,keyword,top-k and top-p sampling,D07 D13 D06,D07,0.12399999832268804,1,1.0,1.0,1.0
+BM25,Q06,keyword,chunking document overlap,D08 D04 D05,D08,0.08889999298844486,1,1.0,1.0,1.0
+BM25,Q07,keyword,cosine similarity normalized vectors,D12 D03 D14,D12,0.112900001113303,1,1.0,1.0,1.0
+BM25,Q08,keyword,mean reciprocal rank and normalized discounted cumulative gain,D14 D12 D07,D14,0.17579999985173345,1,1.0,1.0,1.0
+BM25,Q09,paraphrase,How can an AI consult outside reference material before answering?,none,D01,0.010799994925037026,0,0.0,0.0,0.0
+BM25,Q10,paraphrase,Why do sentences with the same meaning have close numeric representations?,D03,D03,0.03429999924264848,1,1.0,1.0,1.0
+BM25,Q11,paraphrase,Which technique breaks a lengthy article into short searchable sections?,none,D08,0.009499999578110874,0,0.0,0.0,0.0
+BM25,Q12,paraphrase,What is it called when an AI confidently invents facts?,D02,D09,0.031499992473982275,0,0.0,0.0,0.0
+BM25,Q13,paraphrase,How do we adapt an existing neural language system for a new specialized job?,D11 D10 D06,D10,0.033200005418621004,0,1.0,0.5,0.6309297535714575
+BM25,Q14,paraphrase,How do written directions and demonstrations steer AI responses?,none,D11,0.008399991202168167,0,0.0,0.0,0.0
+BM25,Q15,paraphrase,Where can we keep numerical representations and rapidly find nearby ones?,D03,D16,0.07320000440813601,0,0.0,0.0,0.0
+BM25,Q16,paraphrase,Which measures tell us if the first match is correct and how many correct matches were found?,D13 D12,D13,0.03329999162815511,1,1.0,1.0,1.0
+BM25,Q17,multi-topic,What ranking approaches use term frequency and inverse document frequency?,D05 D04 D13,D04;D05,0.1357000001007691,1,1.0,1.0,1.0
+BM25,Q18,multi-topic,How can an index store embeddings and compare their angles?,D12 D16 D03,D12;D16,0.05200000305194408,1,1.0,1.0,1.0
+BM25,Q19,multi-topic,Which sampling approaches control randomness and restrict candidate tokens?,D06 D07 D15,D06;D07,0.0703000114299357,1,1.0,1.0,1.0
+BM25,Q20,multi-topic,How do retrieval evaluation metrics measure relevant results and ranking positions?,D13 D14 D01,D13;D14,0.10919998749159276,1,1.0,1.0,1.0
+SentenceTransformer,Q01,keyword,retrieval augmented generation external knowledge,D01 D16 D10,D01,14.996499987319112,1,1.0,1.0,1.0
+SentenceTransformer,Q02,keyword,byte pair encoding tokenization,D02 D15 D12,D02,9.252600008039735,1,1.0,1.0,1.0
+SentenceTransformer,Q03,keyword,BM25 term frequency saturation,D05 D04 D06,D05,13.677099996129982,1,1.0,1.0,1.0
+SentenceTransformer,Q04,keyword,temperature randomness sampling,D06 D07 D09,D06,17.005600006086752,1,1.0,1.0,1.0
+SentenceTransformer,Q05,keyword,top-k and top-p sampling,D07 D14 D13,D07,13.88339999539312,1,1.0,1.0,1.0
+SentenceTransformer,Q06,keyword,chunking document overlap,D08 D03 D13,D08,11.082199998782016,1,1.0,1.0,1.0
+SentenceTransformer,Q07,keyword,cosine similarity normalized vectors,D12 D16 D03,D12,11.16100000217557,1,1.0,1.0,1.0
+SentenceTransformer,Q08,keyword,mean reciprocal rank and normalized discounted cumulative gain,D14 D07 D13,D14,13.773300001048483,1,1.0,1.0,1.0
+SentenceTransformer,Q09,paraphrase,How can an AI consult outside reference material before answering?,D01 D10 D06,D01,12.254200002644211,1,1.0,1.0,1.0
+SentenceTransformer,Q10,paraphrase,Why do sentences with the same meaning have close numeric representations?,D03 D02 D12,D03,10.502899996936321,1,1.0,1.0,1.0
+SentenceTransformer,Q11,paraphrase,Which technique breaks a lengthy article into short searchable sections?,D08 D16 D05,D08,12.53069999802392,1,1.0,1.0,1.0
+SentenceTransformer,Q12,paraphrase,What is it called when an AI confidently invents facts?,D09 D01 D03,D09,18.11279999674298,1,1.0,1.0,1.0
+SentenceTransformer,Q13,paraphrase,How do we adapt an existing neural language system for a new specialized job?,D10 D15 D11,D10,13.726300006965175,1,1.0,1.0,1.0
+SentenceTransformer,Q14,paraphrase,How do written directions and demonstrations steer AI responses?,D11 D15 D06,D11,13.109499996062368,1,1.0,1.0,1.0
+SentenceTransformer,Q15,paraphrase,Where can we keep numerical representations and rapidly find nearby ones?,D03 D16 D12,D16,12.103400003979914,0,1.0,0.5,0.6309297535714575
+SentenceTransformer,Q16,paraphrase,Which measures tell us if the first match is correct and how many correct matches were found?,D13 D08 D14,D13,10.89190000493545,1,1.0,1.0,1.0
+SentenceTransformer,Q17,multi-topic,What ranking approaches use term frequency and inverse document frequency?,D05 D04 D13,D04;D05,13.49229998595547,1,1.0,1.0,1.0
+SentenceTransformer,Q18,multi-topic,How can an index store embeddings and compare their angles?,D12 D16 D03,D12;D16,14.097800012677908,1,1.0,1.0,1.0
+SentenceTransformer,Q19,multi-topic,Which sampling approaches control randomness and restrict candidate tokens?,D07 D06 D02,D06;D07,13.637099997140467,1,1.0,1.0,1.0
+SentenceTransformer,Q20,multi-topic,How do retrieval evaluation metrics measure relevant results and ranking positions?,D14 D13 D01,D13;D14,12.760800003889017,1,1.0,1.0,1.0

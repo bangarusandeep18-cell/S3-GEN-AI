@@ -1,0 +1,17 @@
+doc_id,text
+D01,Retrieval augmented generation (RAG) retrieves relevant information from an external knowledge source and adds it to the language model prompt before generating an answer.
+D02,Tokenization splits text into smaller units called tokens. Byte pair encoding repeatedly merges frequently occurring symbol pairs into subwords.
+D03,Vector embeddings are dense numerical representations of text. Semantically similar passages tend to have nearby vectors in embedding space.
+D04,TF-IDF assigns high weight to terms that appear frequently in a document but are uncommon across the document collection.
+D05,"BM25 is a lexical ranking method that uses term frequency saturation, inverse document frequency and document length normalization."
+D06,Temperature controls the randomness of language model sampling. Higher temperature increases diversity; lower temperature favors probable tokens.
+D07,Top-k sampling restricts the next token candidates to the k highest probability tokens. Top-p sampling selects a set with cumulative probability at least p.
+D08,Chunking divides long documents into smaller passages for indexing and retrieval. Overlap helps preserve information near passage boundaries.
+D09,A hallucination occurs when a generative model produces plausible but unsupported or incorrect information.
+D10,Fine-tuning adapts a pretrained language model to a specific task using additional training data and parameter updates.
+D11,Prompt engineering designs instructions and examples to guide the behavior and output of a language model.
+D12,Cosine similarity measures the angle between two vectors and is commonly used to compare normalized text embeddings.
+D13,Precision at one measures whether the first retrieved document is relevant. Recall at k measures the fraction of all relevant documents that appear among the first k results.
+D14,Mean reciprocal rank averages the reciprocal position of the first relevant result across queries. Normalized discounted cumulative gain rewards relevant results ranked near the top.
+D15,A Transformer processes tokens using attention mechanisms that model relationships between different positions in an input sequence.
+D16,A vector database stores and indexes embeddings so that nearest neighbor search can quickly retrieve similar passages.
